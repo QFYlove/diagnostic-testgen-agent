@@ -1,0 +1,90 @@
+{
+  "schema_version": "diag-diagnosis/1",
+  "run_id": "diag-diag-regression-r1",
+  "round": 1,
+  "fixture_id": "diag-regression",
+  "created_at": "2026-12-28T11:37:15+00:00",
+  "samples": [
+    {
+      "id": "delivery",
+      "module": "delivery",
+      "function": "delivery_days",
+      "mutation": {
+        "id": "delivery-ge-to-gt",
+        "file": "delivery.py",
+        "line": 4,
+        "operator_original": ">=",
+        "operator_mutated": ">",
+        "description": "boundary mutation: >= changed to > at the delivery threshold"
+      },
+      "test_count": 4,
+      "patch_count": 0
+    }
+  ],
+  "results": [
+    {
+      "sample_id": "delivery",
+      "test_id": "A",
+      "test_file": "samples/delivery/tests/test_a.py",
+      "test_name": "test_a",
+      "rule": "A",
+      "status": "DIAGNOSED",
+      "diagnosis": "INPUT_DOES_NOT_TRIGGER_DIFFERENCE",
+      "reason": "both versions produced the same comparison result and the same observable outcome",
+      "evidence_sufficient": true,
+      "equivalent": "NOT_DETERMINED",
+      "survivor_feedback": true,
+      "feedback": "两版比较结果相同（true），可观察返回也相同（原版 1，变异版 1）；当前输入未触发差异，建议补充能区分比较的边界输入（等于比较操作数及相邻值），而不是只加强断言。"
+    },
+    {
+      "sample_id": "delivery",
+      "test_id": "B",
+      "test_file": "samples/delivery/tests/test_b.py",
+      "test_name": "test_b",
+      "rule": "B",
+      "status": "DIAGNOSED",
+      "diagnosis": "COMPARISON_AND_OBSERVABLE_DIFFER",
+      "reason": "comparison result and observable outcome differ while the original test passes",
+      "evidence_sufficient": true,
+      "equivalent": "NOT_DETERMINED",
+      "survivor_feedback": true,
+      "feedback": "两版比较结果不同（原版 true，变异版 false），可观察输出也不同（原版 1，变异版 3），但原测试断言仍通过；建议先核实规格，再加强断言以覆盖该差异。"
+    },
+    {
+      "sample_id": "delivery",
+      "test_id": "F",
+      "test_file": "samples/delivery/tests/test_f.py",
+      "test_name": "test_f",
+      "rule": "F",
+      "status": "DETECTED",
+      "diagnosis": "DETECTED",
+      "reason": "original passes, mutant fails with AssertionError",
+      "evidence_sufficient": true,
+      "equivalent": "NOT_DETERMINED",
+      "survivor_feedback": false,
+      "feedback": "已检出：原版测试通过、变异版测试失败（AssertionError）；不再给出存活变异体诊断。"
+    },
+    {
+      "sample_id": "delivery",
+      "test_id": "C",
+      "test_file": "samples/delivery/tests/test_c.py",
+      "test_name": "test_c",
+      "rule": "C",
+      "status": "DIAGNOSED",
+      "diagnosis": "TARGET_EXPRESSION_NOT_REACHED",
+      "reason": "target function was called but the target expression was not reached",
+      "evidence_sufficient": true,
+      "equivalent": "NOT_DETERMINED",
+      "survivor_feedback": true,
+      "feedback": "目标函数已被调用，但目标比较表达式未执行（前置条件提前返回）；建议补充能到达该表达式的路径/前置条件输入。"
+    }
+  ],
+  "patches": [],
+  "artifacts": {
+    "diagnosis_json": "diagnosis.json",
+    "diagnosis_md": "diagnosis.md",
+    "evidence_jsonl": "evidence.jsonl",
+    "patches_json": "patches.json",
+    "patched_tests_dir": "patched_tests"
+  }
+}

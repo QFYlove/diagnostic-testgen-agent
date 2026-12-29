@@ -1,0 +1,50 @@
+[
+  {
+    "patch_id": "patch-a-add-boundary-test",
+    "sample_id": "fee",
+    "target_test": "A",
+    "source": "manual_human_preset",
+    "note": "人工构造的验证补丁，不是模型生成（manually constructed verification patch, not model-generated）",
+    "test": {
+      "file": "samples/fee/tests/test_a_patch_boundary.py",
+      "name": "test_a_patch_boundary"
+    },
+    "original_test_passed": true,
+    "mutant_test_passed": false,
+    "mutant_failure": {
+      "type": "AssertionError",
+      "message": ""
+    },
+    "detected": true,
+    "diagnosis": {
+      "rule": "F",
+      "status": "DETECTED",
+      "diagnosis": "DETECTED",
+      "reason": "original passes, mutant fails with AssertionError"
+    }
+  },
+  {
+    "patch_id": "patch-b-strengthen-assertion",
+    "sample_id": "fee",
+    "target_test": "B",
+    "source": "manual_human_preset",
+    "note": "人工构造的验证补丁，不是模型生成（manually constructed verification patch, not model-generated）",
+    "test": {
+      "file": "samples/fee/tests/test_b.py",
+      "name": "test_b"
+    },
+    "original_test_passed": true,
+    "mutant_test_passed": false,
+    "mutant_failure": {
+      "type": "AssertionError",
+      "message": ""
+    },
+    "detected": true,
+    "diagnosis": {
+      "rule": "F",
+      "status": "DETECTED",
+      "diagnosis": "DETECTED",
+      "reason": "original passes, mutant fails with AssertionError"
+    }
+  }
+]

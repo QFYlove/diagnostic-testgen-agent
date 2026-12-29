@@ -1,0 +1,101 @@
+[
+  {
+    "content": "Writing PriceCalculatorBoundaryTest.",
+    "tool_calls": [
+      {
+        "name": "write_test",
+        "arguments": {
+          "path": "src/test/java/com/example/toy/generated/PriceCalculatorBoundaryTest.java",
+          "content": "package com.example.toy.generated;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.example.toy.PriceCalculator;\nimport org.junit.jupiter.api.Test;\n\n/**\n * Boundary and exception tests for PriceCalculator, written by the fake LLM script.\n */\nclass PriceCalculatorBoundaryTest {\n\n    @Test\n    void applyDiscountBoundaryPercentages() {\n        assertEquals(0, PriceCalculator.applyDiscount(0, 10));\n        assertEquals(1000, PriceCalculator.applyDiscount(1000, 0));\n        assertEquals(0, PriceCalculator.applyDiscount(1000, 100));\n        assertEquals(0, PriceCalculator.applyDiscount(0, 100));\n    }\n\n    @Test\n    void applyDiscountRejectsNegativePrice() {\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(-1, 10));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(-100, 0));\n    }\n\n    @Test\n    void applyDiscountRejectsPercentOutOfRange() {\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(1000, -1));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(1000, 101));\n    }\n\n    @Test\n    void applyDiscountRoundsHalfUp() {\n        assertEquals(900, PriceCalculator.applyDiscount(1000, 10));\n        assertEquals(499, PriceCalculator.applyDiscount(999, 50));\n        assertEquals(0, PriceCalculator.applyDiscount(1, 50));\n        assertEquals(670, PriceCalculator.applyDiscount(1000, 33));\n    }\n\n    @Test\n    void shippingFeeWeightBoundaries() {\n        assertEquals(0, PriceCalculator.shippingFee(0, false));\n        assertEquals(0, PriceCalculator.shippingFee(0, true));\n        assertEquals(300, PriceCalculator.shippingFee(1, false));\n        assertEquals(300, PriceCalculator.shippingFee(500, false));\n        assertEquals(500, PriceCalculator.shippingFee(501, false));\n        assertEquals(500, PriceCalculator.shippingFee(2000, false));\n        assertEquals(620, PriceCalculator.shippingFee(2001, false));\n    }\n\n    @Test\n    void shippingFeeExpressSurcharge() {\n        assertEquals(900, PriceCalculator.shippingFee(500, true));\n        assertEquals(1100, PriceCalculator.shippingFee(2000, true));\n        assertEquals(1220, PriceCalculator.shippingFee(2001, true));\n    }\n\n    @Test\n    void shippingFeeExtraKilogramSteps() {\n        assertEquals(620, PriceCalculator.shippingFee(3000, false));\n        assertEquals(740, PriceCalculator.shippingFee(3001, false));\n    }\n\n    @Test\n    void shippingFeeRejectsNegativeWeight() {\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.shippingFee(-1, false));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.shippingFee(-1, true));\n    }\n\n    @Test\n    void formatCentsSmallAndBoundaryValues() {\n        assertEquals(\"0.00\", PriceCalculator.formatCents(0));\n        assertEquals(\"0.05\", PriceCalculator.formatCents(5));\n        assertEquals(\"0.99\", PriceCalculator.formatCents(99));\n        assertEquals(\"1.00\", PriceCalculator.formatCents(100));\n        assertEquals(\"12.34\", PriceCalculator.formatCents(1234));\n    }\n\n    @Test\n    void formatCentsRejectsNegativeAmount() {\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.formatCents(-1));\n    }\n\n    @Test\n    void clampRatingClampsToRange() {\n        assertEquals(0, PriceCalculator.clampRating(-1));\n        assertEquals(0, PriceCalculator.clampRating(0));\n        assertEquals(3, PriceCalculator.clampRating(3));\n        assertEquals(5, PriceCalculator.clampRating(5));\n        assertEquals(5, PriceCalculator.clampRating(6));\n    }\n}\n"
+        }
+      }
+    ]
+  },
+  {
+    "content": "Running the test suite to verify the new tests.",
+    "tool_calls": [
+      {
+        "name": "run_tests",
+        "arguments": {}
+      }
+    ]
+  },
+  {
+    "content": "Added PriceCalculatorBoundaryTest with boundary, exception, formatting and clamp tests.",
+    "tool_calls": [
+      {
+        "name": "finish",
+        "arguments": {
+          "summary": "Added PriceCalculatorBoundaryTest with boundary, exception, formatting and clamp tests.",
+          "stop": false
+        }
+      }
+    ]
+  },
+  {
+    "content": "Inspecting the surviving mutants in the feedback set before writing more tests.",
+    "tool_calls": [
+      {
+        "name": "list_survivors",
+        "arguments": {}
+      }
+    ]
+  },
+  {
+    "content": "Writing PriceCalculatorEdgeTest.",
+    "tool_calls": [
+      {
+        "name": "write_test",
+        "arguments": {
+          "path": "src/test/java/com/example/toy/generated/PriceCalculatorEdgeTest.java",
+          "content": "package com.example.toy.generated;\n\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.junit.jupiter.api.Assertions.assertThrows;\n\nimport com.example.toy.PriceCalculator;\nimport org.junit.jupiter.api.Test;\n\n/**\n * Additional edge-case tests for PriceCalculator, written by the fake LLM scripts.\n */\nclass PriceCalculatorEdgeTest {\n\n    @Test\n    void applyDiscountAdditionalRoundingCases() {\n        assertEquals(10, PriceCalculator.applyDiscount(1000, 99));\n        assertEquals(1, PriceCalculator.applyDiscount(1, 1));\n        assertEquals(49, PriceCalculator.applyDiscount(50, 1));\n        assertEquals(900000, PriceCalculator.applyDiscount(1000000, 10));\n        assertEquals(2, PriceCalculator.applyDiscount(5, 50));\n    }\n\n    @Test\n    void applyDiscountFullRange() {\n        assertEquals(0, PriceCalculator.applyDiscount(1000, 100));\n        assertEquals(0, PriceCalculator.applyDiscount(0, 0));\n        assertEquals(999, PriceCalculator.applyDiscount(999, 0));\n    }\n\n    @Test\n    void applyDiscountEdgeInvalidCombinations() {\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(-5, 0));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(0, -1));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.applyDiscount(0, 101));\n    }\n\n    @Test\n    void shippingFeeLargeParcels() {\n        assertEquals(980, PriceCalculator.shippingFee(5001, false));\n        assertEquals(1460, PriceCalculator.shippingFee(10000, false));\n        assertEquals(2060, PriceCalculator.shippingFee(10000, true));\n    }\n\n    @Test\n    void shippingFeeZeroAndNegative() {\n        assertEquals(0, PriceCalculator.shippingFee(0, false));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.shippingFee(-100, true));\n    }\n\n    @Test\n    void formatCentsMoreValues() {\n        assertEquals(\"0.01\", PriceCalculator.formatCents(1));\n        assertEquals(\"0.10\", PriceCalculator.formatCents(10));\n        assertEquals(\"1.01\", PriceCalculator.formatCents(101));\n        assertEquals(\"9999.99\", PriceCalculator.formatCents(999999));\n        assertThrows(IllegalArgumentException.class, () -> PriceCalculator.formatCents(-100));\n    }\n\n    @Test\n    void clampRatingOutOfRangeExtremes() {\n        assertEquals(0, PriceCalculator.clampRating(-100));\n        assertEquals(5, PriceCalculator.clampRating(100));\n        assertEquals(1, PriceCalculator.clampRating(1));\n        assertEquals(4, PriceCalculator.clampRating(4));\n    }\n}\n"
+        }
+      }
+    ]
+  },
+  {
+    "content": "Running the test suite to verify the new tests.",
+    "tool_calls": [
+      {
+        "name": "run_tests",
+        "arguments": {}
+      }
+    ]
+  },
+  {
+    "content": "Added PriceCalculatorEdgeTest covering the remaining feedback survivors.",
+    "tool_calls": [
+      {
+        "name": "finish",
+        "arguments": {
+          "summary": "Added PriceCalculatorEdgeTest covering the remaining feedback survivors.",
+          "stop": false
+        }
+      }
+    ]
+  },
+  {
+    "content": "No further changes; stopping.",
+    "tool_calls": [
+      {
+        "name": "finish",
+        "arguments": {
+          "summary": "No further changes; stopping.",
+          "stop": true
+        }
+      }
+    ]
+  },
+  {
+    "content": "No further changes; stopping.",
+    "tool_calls": [
+      {
+        "name": "finish",
+        "arguments": {
+          "summary": "No further changes; stopping.",
+          "stop": true
+        }
+      }
+    ]
+  }
+]

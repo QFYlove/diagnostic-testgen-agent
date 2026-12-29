@@ -1,0 +1,17 @@
+{
+  "prompt_version": "f1.0",
+  "prompt_hash": "a413941d4f480be1a0e5018b8a91336103ae747c26b2497f0685deddf34535ba",
+  "condition": "B1",
+  "used": true,
+  "system_prompt": "You are a code test-generation agent. Your job is to write unit tests for the target source file below and make them pass.\n\nTarget source file: src/main/java/com/example/toy/PriceCalculator.java\nGenerated test root (the only directory you may write to): src/test/java/com/example/toy/generated\nExisting test root (read-only reference): src/test/java\n\nAvailable tools:\n- read_file: read a file in the repository\n- search_code: search the repository for text or symbols\n- list_symbols: list classes and methods of a source file\n- write_test: create or overwrite a test file under src/test/java/com/example/toy/generated\n- run_tests: run the test suite and return the result\n- finish: end your work and report the final summary\nAdditional tools may be provided in this session; use only the tools that are actually offered to you.\n\nRules:\n1. Read the target source file first (and any related code you need) before writing tests.\n2. Write test files ONLY under src/test/java/com/example/toy/generated. Do not modify the target source file or any existing test file.\n3. Run the tests after writing them and fix failures until they pass.\n4. Keep the tests deterministic and self-contained; do not use the network.\n5. When you are done, call the finish tool with a short summary.\n",
+  "feedback": [
+    {
+      "iteration": 0,
+      "text": "## Iteration 0 of 2\n\nTarget source file: src/main/java/com/example/toy/PriceCalculator.java\nGenerated test root: src/test/java/com/example/toy/generated\n\n### Budget\n- Tokens: 0 used of 200000 (200000 remaining)\n- Model calls: 0 of 40\n- Elapsed time: 6.4s of 1800.0s\n\n### Test results\n- Status: PASSED\n- Exit code: 0\n- Tests: total=3, passed=3, failed=0, errors=0, skipped=0\n- Duration: 2.14s\n\n### Coverage\n- Line coverage: 47.1% (16/34 lines)\n- Branch coverage: 38.5% (10/26 branches)\n- Uncovered lines: 38, 41, 44, 47, 67, 70, 75, 76, 78, 79, 80, 83, 98, 112, 113, 115, 116, 118\n- Partially covered branches: line 37 (covered 1, missed 1); line 40 (covered 2, missed 2); line 43 (covered 1, missed 1); line 46 (covered 1, missed 1); line 66 (covered 1, missed 1); line 69 (covered 1, missed 1); line 73 (covered 1, missed 1); line 75 (covered 0, missed 2); line 82 (covered 1, missed 1); line 97 (covered 1, missed 1); line 112 (covered 0, missed 2); line 115 (covered 0, missed 2)\n"
+    },
+    {
+      "iteration": 1,
+      "text": "## Iteration 1 of 2\n\nTarget source file: src/main/java/com/example/toy/PriceCalculator.java\nGenerated test root: src/test/java/com/example/toy/generated\n\n### Budget\n- Tokens: 7055 used of 200000 (192945 remaining)\n- Model calls: 3 of 40\n- Elapsed time: 14.8s of 1800.0s\n\n### Test results\n- Status: PASSED\n- Exit code: 0\n- Tests: total=14, passed=14, failed=0, errors=0, skipped=0\n- Duration: 1.76s\n\n### Coverage\n- Line coverage: 100.0% (34/34 lines)\n- Branch coverage: 100.0% (26/26 branches)\n"
+    }
+  ]
+}

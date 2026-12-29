@@ -1,0 +1,2 @@
+<testsuite name="broken" tests="1">
+  <testcase name="x" classname="broken.Test" time="0.1">

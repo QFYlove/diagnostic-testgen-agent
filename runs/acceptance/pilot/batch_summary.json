@@ -1,0 +1,323 @@
+{
+  "name": "pilot",
+  "manifest": "/Users/suzuya/Desktop/sad/configs/pilot.yaml",
+  "started_at": "2026-12-27T01:21:40.096464+00:00",
+  "finished_at": "2026-12-27T01:22:57.046912+00:00",
+  "runs": [
+    {
+      "run_id": "toy-b0",
+      "id": "toy-b0",
+      "repeat": 1,
+      "condition": "B0",
+      "target": "src/main/java/com/example/toy/PriceCalculator.java",
+      "repo": "examples/toy-java",
+      "status": "ok",
+      "stop_reason": "b0_completed",
+      "error": null,
+      "tokens_used": 0,
+      "elapsed_s": 6.884336666204035,
+      "line_coverage": 47.05882352941177,
+      "branch_coverage": 38.46153846153846,
+      "mutation_score": 0.45,
+      "mutation_score_killed_only": 0.45,
+      "mutation_counts": {
+        "available": true,
+        "total": 40,
+        "killed": 18,
+        "survived": 6,
+        "no_coverage": 16,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40
+      },
+      "test_total": 3,
+      "test_passed": 3,
+      "test_failed": 0,
+      "test_errors": 0,
+      "test_skipped": 0,
+      "survivors_by_label": {},
+      "target_kill": {
+        "total": 0,
+        "killed": 0,
+        "by_label": {}
+      },
+      "metrics": {
+        "line_coverage": 47.05882352941177,
+        "branch_coverage": 38.46153846153846,
+        "mutation_score": 0.45,
+        "mutation_score_killed_only": 0.45,
+        "mutation_counts": {
+          "available": true,
+          "total": 40,
+          "killed": 18,
+          "survived": 6,
+          "no_coverage": 16,
+          "timeout": 0,
+          "other": 0,
+          "effective_total": 40
+        },
+        "test_total": 3,
+        "test_passed": 3,
+        "test_failed": 0,
+        "test_errors": 0,
+        "test_skipped": 0,
+        "survivors_by_label": {},
+        "target_kill": {
+          "total": 0,
+          "killed": 0,
+          "by_label": {}
+        }
+      },
+      "report_path": "/Users/suzuya/Desktop/sad/runs/acceptance/pilot/runs/toy-b0/report.json"
+    },
+    {
+      "run_id": "toy-b1",
+      "id": "toy-b1",
+      "repeat": 1,
+      "condition": "B1",
+      "target": "src/main/java/com/example/toy/PriceCalculator.java",
+      "repo": "examples/toy-java",
+      "status": "ok",
+      "stop_reason": "max_iters",
+      "error": null,
+      "tokens_used": 6180,
+      "elapsed_s": 23.453990374691784,
+      "line_coverage": 100.0,
+      "branch_coverage": 100.0,
+      "mutation_score": 0.925,
+      "mutation_score_killed_only": 0.925,
+      "mutation_counts": {
+        "available": true,
+        "total": 40,
+        "killed": 37,
+        "survived": 3,
+        "no_coverage": 0,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40
+      },
+      "test_total": 21,
+      "test_passed": 21,
+      "test_failed": 0,
+      "test_errors": 0,
+      "test_skipped": 0,
+      "survivors_by_label": {},
+      "target_kill": {
+        "total": 3,
+        "killed": 0,
+        "by_label": {
+          "UNKNOWN": {
+            "total": 3,
+            "killed": 0
+          }
+        }
+      },
+      "metrics": {
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutation_score": 0.925,
+        "mutation_score_killed_only": 0.925,
+        "mutation_counts": {
+          "available": true,
+          "total": 40,
+          "killed": 37,
+          "survived": 3,
+          "no_coverage": 0,
+          "timeout": 0,
+          "other": 0,
+          "effective_total": 40
+        },
+        "test_total": 21,
+        "test_passed": 21,
+        "test_failed": 0,
+        "test_errors": 0,
+        "test_skipped": 0,
+        "survivors_by_label": {},
+        "target_kill": {
+          "total": 3,
+          "killed": 0,
+          "by_label": {
+            "UNKNOWN": {
+              "total": 3,
+              "killed": 0
+            }
+          }
+        }
+      },
+      "report_path": "/Users/suzuya/Desktop/sad/runs/acceptance/pilot/runs/toy-b1/report.json"
+    },
+    {
+      "run_id": "toy-m0",
+      "id": "toy-m0",
+      "repeat": 1,
+      "condition": "M0",
+      "target": "src/main/java/com/example/toy/PriceCalculator.java",
+      "repo": "examples/toy-java",
+      "status": "ok",
+      "stop_reason": "max_iters",
+      "error": null,
+      "tokens_used": 6180,
+      "elapsed_s": 23.35313112474978,
+      "line_coverage": 100.0,
+      "branch_coverage": 100.0,
+      "mutation_score": 0.925,
+      "mutation_score_killed_only": 0.925,
+      "mutation_counts": {
+        "available": true,
+        "total": 40,
+        "killed": 37,
+        "survived": 3,
+        "no_coverage": 0,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40
+      },
+      "test_total": 21,
+      "test_passed": 21,
+      "test_failed": 0,
+      "test_errors": 0,
+      "test_skipped": 0,
+      "survivors_by_label": {},
+      "target_kill": {
+        "total": 3,
+        "killed": 0,
+        "by_label": {
+          "UNKNOWN": {
+            "total": 3,
+            "killed": 0
+          }
+        }
+      },
+      "metrics": {
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutation_score": 0.925,
+        "mutation_score_killed_only": 0.925,
+        "mutation_counts": {
+          "available": true,
+          "total": 40,
+          "killed": 37,
+          "survived": 3,
+          "no_coverage": 0,
+          "timeout": 0,
+          "other": 0,
+          "effective_total": 40
+        },
+        "test_total": 21,
+        "test_passed": 21,
+        "test_failed": 0,
+        "test_errors": 0,
+        "test_skipped": 0,
+        "survivors_by_label": {},
+        "target_kill": {
+          "total": 3,
+          "killed": 0,
+          "by_label": {
+            "UNKNOWN": {
+              "total": 3,
+              "killed": 0
+            }
+          }
+        }
+      },
+      "report_path": "/Users/suzuya/Desktop/sad/runs/acceptance/pilot/runs/toy-m0/report.json"
+    },
+    {
+      "run_id": "toy-m1",
+      "id": "toy-m1",
+      "repeat": 1,
+      "condition": "M1",
+      "target": "src/main/java/com/example/toy/PriceCalculator.java",
+      "repo": "examples/toy-java",
+      "status": "ok",
+      "stop_reason": "max_iters",
+      "error": null,
+      "tokens_used": 7210,
+      "elapsed_s": 23.20686975028366,
+      "line_coverage": 100.0,
+      "branch_coverage": 100.0,
+      "mutation_score": 0.925,
+      "mutation_score_killed_only": 0.925,
+      "mutation_counts": {
+        "available": true,
+        "total": 40,
+        "killed": 37,
+        "survived": 3,
+        "no_coverage": 0,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40
+      },
+      "test_total": 21,
+      "test_passed": 21,
+      "test_failed": 0,
+      "test_errors": 0,
+      "test_skipped": 0,
+      "survivors_by_label": {
+        "UNCOVERED": 0,
+        "EXECUTED_NOT_DETECTED": 3,
+        "UNKNOWN": 0
+      },
+      "target_kill": {
+        "total": 3,
+        "killed": 0,
+        "by_label": {
+          "EXECUTED_NOT_DETECTED": {
+            "total": 3,
+            "killed": 0
+          }
+        }
+      },
+      "metrics": {
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "mutation_score": 0.925,
+        "mutation_score_killed_only": 0.925,
+        "mutation_counts": {
+          "available": true,
+          "total": 40,
+          "killed": 37,
+          "survived": 3,
+          "no_coverage": 0,
+          "timeout": 0,
+          "other": 0,
+          "effective_total": 40
+        },
+        "test_total": 21,
+        "test_passed": 21,
+        "test_failed": 0,
+        "test_errors": 0,
+        "test_skipped": 0,
+        "survivors_by_label": {
+          "UNCOVERED": 0,
+          "EXECUTED_NOT_DETECTED": 3,
+          "UNKNOWN": 0
+        },
+        "target_kill": {
+          "total": 3,
+          "killed": 0,
+          "by_label": {
+            "EXECUTED_NOT_DETECTED": {
+              "total": 3,
+              "killed": 0
+            }
+          }
+        }
+      },
+      "report_path": "/Users/suzuya/Desktop/sad/runs/acceptance/pilot/runs/toy-m1/report.json"
+    }
+  ],
+  "totals": {
+    "runs": 4,
+    "ok": 4,
+    "error": 0,
+    "tokens_used": 19570,
+    "elapsed_s": 76.89832791592926,
+    "by_condition": {
+      "B0": 1,
+      "B1": 1,
+      "M0": 1,
+      "M1": 1
+    }
+  }
+}

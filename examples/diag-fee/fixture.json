@@ -1,0 +1,85 @@
+{
+  "schema": "diag-fixture/1",
+  "id": "diag-fee",
+  "description": "Offline minimal diagnostic fixture: fee boundary mutation (>= to >) with rules A/B/C/E/F, masked-observation rule D, and manually constructed verification patches.",
+  "samples": [
+    {
+      "id": "fee",
+      "module": "fee",
+      "function": "fee",
+      "original": "samples/fee/original/fee.py",
+      "mutant": "samples/fee/mutant/fee.py",
+      "mutation": {
+        "id": "fee-ge-to-gt",
+        "file": "fee.py",
+        "line": 4,
+        "operator_original": ">=",
+        "operator_mutated": ">",
+        "description": "boundary mutation: >= changed to > at the fee threshold"
+      },
+      "tests": [
+        {"id": "A", "file": "samples/fee/tests/test_a.py", "name": "test_a"},
+        {"id": "B", "file": "samples/fee/tests/test_b.py", "name": "test_b"},
+        {"id": "C", "file": "samples/fee/tests/test_c.py", "name": "test_c"},
+        {"id": "E", "file": "samples/fee/tests/test_e.py", "name": "test_e"},
+        {"id": "F", "file": "samples/fee/tests/test_f.py", "name": "test_f"}
+      ],
+      "patches": [
+        {
+          "id": "patch-a-add-boundary-test",
+          "target_test": "A",
+          "source": "manual_human_preset",
+          "note": "人工构造的验证补丁，不是模型生成（manually constructed verification patch, not model-generated）",
+          "test": {
+            "file": "samples/fee/tests/test_a_patch_boundary.py",
+            "name": "test_a_patch_boundary"
+          },
+          "ops": [
+            {
+              "op": "add_file",
+              "path": "samples/fee/tests/test_a_patch_boundary.py",
+              "content": "from fee import fee\n\n\ndef test_a_patch_boundary():\n    assert fee(100) == 0\n"
+            }
+          ]
+        },
+        {
+          "id": "patch-b-strengthen-assertion",
+          "target_test": "B",
+          "source": "manual_human_preset",
+          "note": "人工构造的验证补丁，不是模型生成（manually constructed verification patch, not model-generated）",
+          "test": {
+            "file": "samples/fee/tests/test_b.py",
+            "name": "test_b"
+          },
+          "ops": [
+            {
+              "op": "replace",
+              "path": "samples/fee/tests/test_b.py",
+              "search": "assert fee(100) >= 0",
+              "replace": "assert fee(100) == 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fee_masked",
+      "module": "fee_masked",
+      "function": "fee_masked",
+      "original": "samples/fee_masked/original/fee_masked.py",
+      "mutant": "samples/fee_masked/mutant/fee_masked.py",
+      "mutation": {
+        "id": "fee-masked-ge-to-gt",
+        "file": "fee_masked.py",
+        "line": 4,
+        "operator_original": ">=",
+        "operator_mutated": ">",
+        "description": "boundary mutation on a comparison whose result is not observable in the return value"
+      },
+      "tests": [
+        {"id": "D", "file": "samples/fee_masked/tests/test_d.py", "name": "test_d"}
+      ],
+      "patches": []
+    }
+  ]
+}

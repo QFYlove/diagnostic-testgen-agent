@@ -1,0 +1,579 @@
+{
+  "schema_version": "f1.0",
+  "run_id": "20261227-091954-b1-toy-java-pricecalculator",
+  "created_at": "2026-12-27T01:20:17.773297+00:00",
+  "condition": "B1",
+  "target": "src/main/java/com/example/toy/PriceCalculator.java",
+  "status": "ok",
+  "stop_reason": "max_iters",
+  "error": null,
+  "repo": {
+    "path": "/Users/suzuya/Desktop/sad/examples/toy-java",
+    "commit": null,
+    "license": null,
+    "hash_before": "45077f34e15b705be9a029f66be2e39fbeabfb918864589175a165b5e1da88fb",
+    "hash_after": "45077f34e15b705be9a029f66be2e39fbeabfb918864589175a165b5e1da88fb",
+    "unchanged": true,
+    "changed_paths": [],
+    "sandbox_changed_outside_generated": []
+  },
+  "model": {
+    "provider": "openai-compatible",
+    "model": "fake",
+    "llm_kind": "fake",
+    "is_real_api": false,
+    "temperature": 0.0,
+    "max_tokens": 2048
+  },
+  "prompt": {
+    "version": "f1.0",
+    "hash": "acde12e39158e5cafdb22ed8f92cab3c39bdc5fab3bec0636eead385bbe4b174",
+    "used": true
+  },
+  "config": {
+    "llm": {
+      "mode": "fake",
+      "temperature": 0.0,
+      "max_tokens": 2048,
+      "timeout_seconds": 120,
+      "max_retries": 3
+    },
+    "agent": {
+      "max_iters": 2,
+      "max_model_calls_per_iter": 8,
+      "max_model_calls_total": 40,
+      "max_tool_calls_per_iter": 30,
+      "token_budget": 200000,
+      "timeout_seconds": 1800,
+      "no_improve_limit": 2
+    },
+    "execution": {
+      "test_timeout_s": 300,
+      "coverage_timeout_s": 300,
+      "mutation_timeout_s": 900
+    },
+    "limits": {
+      "max_file_bytes": 200000,
+      "max_read_lines": 400,
+      "max_read_chars": 8000,
+      "max_search_results": 50,
+      "max_tool_output_chars": 8000,
+      "raw_tail_chars": 2000
+    },
+    "evaluation": {
+      "hidden_test_globs": [],
+      "holdout_fraction": 0.0,
+      "split_seed": 0
+    }
+  },
+  "budget": {
+    "max_iters": 2,
+    "token_budget": 200000,
+    "timeout_seconds": 1800.0,
+    "tokens_used": 6180,
+    "prompt_tokens": 6000,
+    "completion_tokens": 180,
+    "model_calls": 6,
+    "tool_calls": 6,
+    "elapsed_s": 23.619499291293323
+  },
+  "mutation_split": {
+    "feedback_count": 40,
+    "holdout_count": 0,
+    "holdout_fraction": 0.0,
+    "split_seed": 0,
+    "uses_holdout": false
+  },
+  "tests": {
+    "visible": [
+      "src/test/java/com/example/toy/PriceCalculatorTest.java",
+      "src/test/java/com/example/toy/reference/PriceCalculatorReferenceTest.java"
+    ],
+    "hidden": [],
+    "generated": [
+      "src/test/java/com/example/toy/generated/PriceCalculatorBoundaryTest.java",
+      "src/test/java/com/example/toy/generated/PriceCalculatorEdgeTest.java"
+    ]
+  },
+  "rounds": [
+    {
+      "iteration": 0,
+      "tests": {
+        "ok": true,
+        "exit_code": 0,
+        "total": 14,
+        "passed": 14,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timed_out": false,
+        "duration_s": 1.7954892497509718,
+        "note": "",
+        "failures": [],
+        "command": [
+          "/Users/suzuya/.local/bin/mvn",
+          "-B",
+          "-Dstyle.color=never",
+          "test"
+        ]
+      },
+      "coverage": {
+        "available": true,
+        "source_file": "src/main/java/com/example/toy/PriceCalculator.java",
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "lines_covered": 34,
+        "lines_total": 34,
+        "branches_covered": 26,
+        "branches_total": 26,
+        "uncovered_lines": [],
+        "partial_branches": [],
+        "note": ""
+      },
+      "mutation": {
+        "available": true,
+        "total": 40,
+        "killed": 37,
+        "survived": 3,
+        "no_coverage": 0,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40,
+        "score": 0.925,
+        "score_killed_only": 0.925,
+        "feedback_score": 0.925,
+        "holdout_score": null,
+        "evaluation_score": 0.925,
+        "survivors": 3,
+        "note": "diff_summary is built from the PIT description and the original source line; PIT XML has no mutated source text, so it is not a real source diff.",
+        "report_path": "target/pit-reports/mutations.xml"
+      },
+      "surviving_mutants": [
+        {
+          "id": "m-07e9e62b46c7",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 112,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 112 [ConditionalsBoundaryMutator] changed conditional boundary | source: if (rating < 0) {"
+        },
+        {
+          "id": "m-0a7f18d68a57",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 115,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 115 [ConditionalsBoundaryMutator] changed conditional boundary | source: if (rating > 5) {"
+        },
+        {
+          "id": "m-50b829fa3e84",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 75,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 75 [ConditionalsBoundaryMutator] changed conditional boundary | source: } else if (weightGrams <= 2000) {"
+        }
+      ],
+      "tokens_delta": {
+        "prompt_tokens": 3000,
+        "completion_tokens": 90,
+        "total_tokens": 3090
+      },
+      "tokens_cumulative": {
+        "prompt_tokens": 3000,
+        "completion_tokens": 90,
+        "total_tokens": 3090
+      },
+      "model_calls": 3,
+      "tool_calls": 3,
+      "duration_s": 8.474184958264232,
+      "generated_test_files": [
+        "src/test/java/com/example/toy/generated/PriceCalculatorBoundaryTest.java"
+      ],
+      "stop_reason": null,
+      "iteration_stop_reason": "finish"
+    },
+    {
+      "iteration": 1,
+      "tests": {
+        "ok": true,
+        "exit_code": 0,
+        "total": 21,
+        "passed": 21,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timed_out": false,
+        "duration_s": 1.8340274589136243,
+        "note": "",
+        "failures": [],
+        "command": [
+          "/Users/suzuya/.local/bin/mvn",
+          "-B",
+          "-Dstyle.color=never",
+          "test"
+        ]
+      },
+      "coverage": {
+        "available": true,
+        "source_file": "src/main/java/com/example/toy/PriceCalculator.java",
+        "line_coverage": 100.0,
+        "branch_coverage": 100.0,
+        "lines_covered": 34,
+        "lines_total": 34,
+        "branches_covered": 26,
+        "branches_total": 26,
+        "uncovered_lines": [],
+        "partial_branches": [],
+        "note": ""
+      },
+      "mutation": {
+        "available": true,
+        "total": 40,
+        "killed": 37,
+        "survived": 3,
+        "no_coverage": 0,
+        "timeout": 0,
+        "other": 0,
+        "effective_total": 40,
+        "score": 0.925,
+        "score_killed_only": 0.925,
+        "feedback_score": 0.925,
+        "holdout_score": null,
+        "evaluation_score": 0.925,
+        "survivors": 3,
+        "note": "diff_summary is built from the PIT description and the original source line; PIT XML has no mutated source text, so it is not a real source diff.",
+        "report_path": "target/pit-reports/mutations.xml"
+      },
+      "surviving_mutants": [
+        {
+          "id": "m-07e9e62b46c7",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 112,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 112 [ConditionalsBoundaryMutator] changed conditional boundary | source: if (rating < 0) {"
+        },
+        {
+          "id": "m-0a7f18d68a57",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 115,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 115 [ConditionalsBoundaryMutator] changed conditional boundary | source: if (rating > 5) {"
+        },
+        {
+          "id": "m-50b829fa3e84",
+          "file": "src/main/java/com/example/toy/PriceCalculator.java",
+          "line": 75,
+          "operator": "ConditionalsBoundaryMutator",
+          "status": "survived",
+          "description": "changed conditional boundary",
+          "diff_summary": "line 75 [ConditionalsBoundaryMutator] changed conditional boundary | source: } else if (weightGrams <= 2000) {"
+        }
+      ],
+      "tokens_delta": {
+        "prompt_tokens": 3000,
+        "completion_tokens": 90,
+        "total_tokens": 3090
+      },
+      "tokens_cumulative": {
+        "prompt_tokens": 6000,
+        "completion_tokens": 180,
+        "total_tokens": 6180
+      },
+      "model_calls": 3,
+      "tool_calls": 3,
+      "duration_s": 8.534339958801866,
+      "generated_test_files": [
+        "src/test/java/com/example/toy/generated/PriceCalculatorBoundaryTest.java",
+        "src/test/java/com/example/toy/generated/PriceCalculatorEdgeTest.java"
+      ],
+      "stop_reason": null,
+      "iteration_stop_reason": "finish"
+    }
+  ],
+  "initial": {
+    "iteration": -1,
+    "tests": {
+      "ok": true,
+      "exit_code": 0,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timed_out": false,
+      "duration_s": 2.276415874250233,
+      "note": "",
+      "failures": [],
+      "command": [
+        "/Users/suzuya/.local/bin/mvn",
+        "-B",
+        "-Dstyle.color=never",
+        "test"
+      ]
+    },
+    "coverage": {
+      "available": true,
+      "source_file": "src/main/java/com/example/toy/PriceCalculator.java",
+      "line_coverage": 47.05882352941177,
+      "branch_coverage": 38.46153846153846,
+      "lines_covered": 16,
+      "lines_total": 34,
+      "branches_covered": 10,
+      "branches_total": 26,
+      "uncovered_lines": [
+        38,
+        41,
+        44,
+        47,
+        67,
+        70,
+        75,
+        76,
+        78,
+        79,
+        80,
+        83,
+        98,
+        112,
+        113,
+        115,
+        116,
+        118
+      ],
+      "partial_branches": [
+        {
+          "line": 37,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 40,
+          "covered": 2,
+          "missed": 2
+        },
+        {
+          "line": 43,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 46,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 66,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 69,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 73,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 75,
+          "covered": 0,
+          "missed": 2
+        },
+        {
+          "line": 82,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 97,
+          "covered": 1,
+          "missed": 1
+        },
+        {
+          "line": 112,
+          "covered": 0,
+          "missed": 2
+        },
+        {
+          "line": 115,
+          "covered": 0,
+          "missed": 2
+        }
+      ],
+      "note": ""
+    },
+    "mutation": {
+      "available": true,
+      "total": 40,
+      "killed": 18,
+      "survived": 6,
+      "no_coverage": 16,
+      "timeout": 0,
+      "other": 0,
+      "effective_total": 40,
+      "score": 0.45,
+      "score_killed_only": 0.45,
+      "feedback_score": 0.45,
+      "holdout_score": null,
+      "evaluation_score": 0.45,
+      "survivors": 22,
+      "note": "diff_summary is built from the PIT description and the original source line; PIT XML has no mutated source text, so it is not a real source diff.",
+      "report_path": "target/pit-reports/mutations.xml"
+    }
+  },
+  "final": {
+    "iteration": 1,
+    "tests": {
+      "ok": true,
+      "exit_code": 0,
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "timed_out": false,
+      "duration_s": 1.8340274589136243,
+      "note": "",
+      "failures": [],
+      "command": [
+        "/Users/suzuya/.local/bin/mvn",
+        "-B",
+        "-Dstyle.color=never",
+        "test"
+      ]
+    },
+    "coverage": {
+      "available": true,
+      "source_file": "src/main/java/com/example/toy/PriceCalculator.java",
+      "line_coverage": 100.0,
+      "branch_coverage": 100.0,
+      "lines_covered": 34,
+      "lines_total": 34,
+      "branches_covered": 26,
+      "branches_total": 26,
+      "uncovered_lines": [],
+      "partial_branches": [],
+      "note": ""
+    },
+    "mutation": {
+      "available": true,
+      "total": 40,
+      "killed": 37,
+      "survived": 3,
+      "no_coverage": 0,
+      "timeout": 0,
+      "other": 0,
+      "effective_total": 40,
+      "score": 0.925,
+      "score_killed_only": 0.925,
+      "feedback_score": 0.925,
+      "holdout_score": null,
+      "evaluation_score": 0.925,
+      "survivors": 3,
+      "note": "diff_summary is built from the PIT description and the original source line; PIT XML has no mutated source text, so it is not a real source diff.",
+      "report_path": "target/pit-reports/mutations.xml"
+    }
+  },
+  "metrics": {
+    "line_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "mutation_score": 0.925,
+    "mutation_score_killed_only": 0.925,
+    "mutation_counts": {
+      "available": true,
+      "total": 40,
+      "killed": 37,
+      "survived": 3,
+      "no_coverage": 0,
+      "timeout": 0,
+      "other": 0,
+      "effective_total": 40
+    },
+    "mutation_counts_all": {
+      "available": true,
+      "total": 40,
+      "killed": 37,
+      "survived": 3,
+      "no_coverage": 0,
+      "timeout": 0,
+      "other": 0,
+      "effective_total": 40
+    },
+    "mutation_score_feedback": 0.925,
+    "mutation_score_holdout": null,
+    "mutation_score_all": 0.925,
+    "test_total": 21,
+    "test_passed": 21,
+    "test_failed": 0,
+    "test_errors": 0,
+    "test_skipped": 0,
+    "survivors_by_label": {},
+    "target_kill": {
+      "total": 3,
+      "killed": 0,
+      "by_label": {
+        "UNKNOWN": {
+          "total": 3,
+          "killed": 0
+        }
+      }
+    },
+    "evaluation_set": "all"
+  },
+  "artifacts": {
+    "report_json": "report.json",
+    "report_md": "report.md",
+    "config": "config.json",
+    "trace": "trace.jsonl",
+    "tests_patch": "tests_patch.diff",
+    "mutation_summary": "mutation_summary.json",
+    "prompts": "prompts.json",
+    "generated_tests": "generated_tests",
+    "hidden_tests": "hidden_tests"
+  },
+  "is_real_api": false,
+  "uses_holdout": false,
+  "probe": {
+    "language": "java",
+    "build_tool": "maven",
+    "build_command": [
+      "mvn",
+      "-B",
+      "test"
+    ],
+    "test_command": [
+      "mvn",
+      "-B",
+      "-Dstyle.color=never",
+      "test"
+    ],
+    "target_path": "src/main/java/com/example/toy/PriceCalculator.java",
+    "target_class": "com.example.toy.PriceCalculator",
+    "package": "com.example.toy",
+    "test_root": "src/test/java",
+    "generated_test_root": "src/test/java/com/example/toy/generated",
+    "test_file_suffix": ".java",
+    "existing_test_files": [
+      "src/test/java/com/example/toy/PriceCalculatorTest.java",
+      "src/test/java/com/example/toy/reference/PriceCalculatorReferenceTest.java"
+    ],
+    "main_source_files": [
+      "src/main/java/com/example/toy/PriceCalculator.java"
+    ],
+    "notes": "java 17.0.21.1 (/Users/suzuya/.local/testgen-tools/jdk-extract/amazon-corretto-17.jdk/Contents/Home); mvn /Users/suzuya/.local/bin/mvn"
+  },
+  "sandbox": {
+    "kept": false,
+    "path": null
+  }
+}

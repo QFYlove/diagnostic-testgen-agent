@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.toy.PriceCalculatorTest" time="0.123" tests="6" errors="1" skipped="1" failures="1">
+  <properties>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="os.name" value="Mac OS X"/>
+  </properties>
+  <testcase name="applyDiscountTenPercent" classname="com.example.toy.PriceCalculatorTest" time="0.010"/>
+  <testcase name="shippingFeeSmallParcelStandard" classname="com.example.toy.PriceCalculatorTest" time="0.004"/>
+  <testcase name="formatCentsWholeAmount" classname="com.example.toy.PriceCalculatorTest" time="0.003"/>
+  <testcase name="applyDiscountRejectsNegativePrice" classname="com.example.toy.PriceCalculatorTest" time="0.012">
+    <failure message="expected: &lt;0&gt; but was: &lt;5&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <0> but was: <5>
+	at com.example.toy.PriceCalculatorTest.applyDiscountRejectsNegativePrice(PriceCalculatorTest.java:42)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+]]></failure>
+  </testcase>
+  <testcase name="shippingFeeLargeParcel" classname="com.example.toy.PriceCalculatorTest" time="0.020">
+    <error message="boom" type="java.lang.IllegalStateException"><![CDATA[java.lang.IllegalStateException: boom
+	at com.example.toy.PriceCalculatorTest.shippingFeeLargeParcel(PriceCalculatorTest.java:55)
+]]></error>
+  </testcase>
+  <testcase name="clampRatingSlow" classname="com.example.toy.PriceCalculatorTest" time="0.000">
+    <skipped message="disabled for now"/>
+  </testcase>
+</testsuite>

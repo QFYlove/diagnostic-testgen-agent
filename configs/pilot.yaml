@@ -1,0 +1,42 @@
+# Pilot batch manifest: the four conditions on the toy Java project.
+#
+# Run from the project root:
+#   ./testgen-agent batch --manifest configs/pilot.yaml --out runs/pilot
+#
+# B0 runs the original tests only (no LLM). B1/M0/M1 use deterministic fake
+# LLM scripts so the loop is reproducible offline. These are engineering
+# validation runs on the toy project, not experimental data.
+name: pilot
+
+defaults:
+  max_iters: 2
+  token_budget: 200000
+  timeout_seconds: 1800
+
+runs:
+  - id: toy-b0
+    repo: examples/toy-java
+    target: src/main/java/com/example/toy/PriceCalculator.java
+    condition: B0
+    repeats: 1
+
+  - id: toy-b1
+    repo: examples/toy-java
+    target: src/main/java/com/example/toy/PriceCalculator.java
+    condition: B1
+    repeats: 1
+    fake_llm_script: examples/fake_llm_script.json
+
+  - id: toy-m0
+    repo: examples/toy-java
+    target: src/main/java/com/example/toy/PriceCalculator.java
+    condition: M0
+    repeats: 1
+    fake_llm_script: examples/fake_llm_script.json
+
+  - id: toy-m1
+    repo: examples/toy-java
+    target: src/main/java/com/example/toy/PriceCalculator.java
+    condition: M1
+    repeats: 1
+    fake_llm_script: examples/fake_llm_script_m1.json

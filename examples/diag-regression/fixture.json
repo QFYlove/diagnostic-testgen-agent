@@ -1,0 +1,29 @@
+{
+  "schema": "diag-fixture/1",
+  "id": "diag-regression",
+  "description": "Regression fixture with a different threshold (50) and function name (delivery_days) to show the prototype does not hardcode names or constants.",
+  "samples": [
+    {
+      "id": "delivery",
+      "module": "delivery",
+      "function": "delivery_days",
+      "original": "samples/delivery/original/delivery.py",
+      "mutant": "samples/delivery/mutant/delivery.py",
+      "mutation": {
+        "id": "delivery-ge-to-gt",
+        "file": "delivery.py",
+        "line": 4,
+        "operator_original": ">=",
+        "operator_mutated": ">",
+        "description": "boundary mutation: >= changed to > at the delivery threshold"
+      },
+      "tests": [
+        {"id": "A", "file": "samples/delivery/tests/test_a.py", "name": "test_a"},
+        {"id": "B", "file": "samples/delivery/tests/test_b.py", "name": "test_b"},
+        {"id": "F", "file": "samples/delivery/tests/test_f.py", "name": "test_f"},
+        {"id": "C", "file": "samples/delivery/tests/test_c.py", "name": "test_c"}
+      ],
+      "patches": []
+    }
+  ]
+}

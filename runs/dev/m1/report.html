@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>testgen-agent report - M1 - 20261227-040521-m1-toy-java-pricecalculator</title>
+<style>
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       margin: 0 auto; max-width: 1100px; padding: 24px; color: #1f2328; background: #ffffff;
+       line-height: 1.45; font-size: 14px; }
+h1 { font-size: 22px; margin: 0 0 4px 0; }
+h2 { font-size: 17px; margin: 28px 0 8px 0; padding-bottom: 4px; border-bottom: 1px solid #d0d7de; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 4px 0; }
+th, td { border: 1px solid #d0d7de; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+code { background: #f6f8fa; padding: 1px 4px; border-radius: 3px; font-size: 12.5px; }
+.muted { color: #57606a; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
+         font-weight: 600; border: 1px solid #d0d7de; background: #f6f8fa; }
+.badge-ok { background: #dafbe1; border-color: #4ac26b; }
+.badge-error { background: #ffebe9; border-color: #ff8182; }
+.note { background: #fff8c5; border: 1px solid #d4a72c; padding: 8px 12px; border-radius: 4px; }
+.legend li { margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>testgen-agent report</h1>
+<p class="muted">schema f1.0 &middot; created 2026-12-26T20:05:45.030152+00:00 &middot; condition <strong>M1</strong> &middot; target <code>src/main/java/com/example/toy/PriceCalculator.java</code></p>
+<section id="summary"><h2>Run summary</h2><table><tr><th>Run ID</th><td><code>20261227-040521-m1-toy-java-pricecalculator</code></td></tr><tr><th>Condition</th><td><strong>M1</strong></td></tr><tr><th>Target</th><td><code>src/main/java/com/example/toy/PriceCalculator.java</code></td></tr><tr><th>Status</th><td><span class="badge badge-ok">ok</span></td></tr><tr><th>Stop reason</th><td><code>max_iters</code></td></tr><tr><th>Model</th><td>fake (llm_kind=fake, is_real_api=False)</td></tr><tr><th>Repository unchanged</th><td>True</td></tr><tr><th>Uses holdout</th><td>False</td></tr></table></section>
+<section id="budget"><h2>Budget and tokens</h2><table><tr><th>Max iterations</th><td>2</td></tr><tr><th>Token budget</th><td>200000</td></tr><tr><th>Tokens used</th><td>24304</td></tr><tr><th>Prompt tokens</th><td>24094</td></tr><tr><th>Completion tokens</th><td>210</td></tr><tr><th>Model calls</th><td>7</td></tr><tr><th>Tool calls</th><td>7</td></tr><tr><th>Elapsed (s)</th><td>23.15</td></tr></table></section>
+<section id="tests"><h2>Tests</h2><table><tr><th>Visible original tests</th><td>2</td></tr><tr><th>Hidden tests (moved out of the sandbox)</th><td>0</td></tr><tr><th>Generated test files</th><td>2</td></tr><tr><th>Final test totals</th><td>total=21, passed=21, failed=0, errors=0, skipped=0</td></tr></table></section>
+<section id="split"><h2>Mutation split</h2><table><tr><th>Feedback-set mutants</th><td>40</td></tr><tr><th>Holdout mutants</th><td>0</td></tr><tr><th>Holdout fraction</th><td>0.0</td></tr><tr><th>Split seed</th><td>0</td></tr><tr><th>Uses holdout</th><td>False</td></tr></table></section>
+<section id="rounds"><h2>Rounds</h2><table><thead><tr><th>Iteration</th><th>Tests</th><th>Line cov</th><th>Branch cov</th><th>Mutation score</th><th>Killed</th><th>Survived</th><th>No coverage</th><th>Timeout</th><th>Tokens (delta / cumulative)</th><th>Duration (s)</th><th>Model calls</th><th>Tool calls</th><th>Survivors by label</th></tr></thead><tbody><tr><td class="num">0</td><td class="num">14/14 passed, 0 failed, 0 errors, 0 skipped</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">0.925</td><td class="num">37</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">13224 (13224)</td><td class="num">8.38</td><td class="num">3</td><td class="num">3</td><td>UNCOVERED=0, EXECUTED_NOT_DETECTED=3, UNKNOWN=0</td></tr><tr><td class="num">1</td><td class="num">21/21 passed, 0 failed, 0 errors, 0 skipped</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">0.925</td><td class="num">37</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">11080 (24304)</td><td class="num">8.42</td><td class="num">4</td><td class="num">4</td><td>UNCOVERED=0, EXECUTED_NOT_DETECTED=3, UNKNOWN=0</td></tr></tbody></table></section>
+<section id="final"><h2>Final metrics</h2><table><tr><th>Line coverage</th><td>100.0%</td></tr><tr><th>Branch coverage</th><td>100.0%</td></tr><tr><th>Mutation score</th><td>0.925</td></tr><tr><th>Mutation score (killed only)</th><td>0.925</td></tr><tr><th>Mutation score (feedback set)</th><td>0.925</td></tr><tr><th>Mutation score (all mutants)</th><td>0.925</td></tr><tr><th>Survivors by label</th><td>UNCOVERED=0, EXECUTED_NOT_DETECTED=3, UNKNOWN=0</td></tr><tr><th>Target kill (previous round survivors)</th><td>0/3</td></tr></table></section>
+<section id="mutation"><h2>Mutation counts</h2><table><tr><th>Evaluated set</th><td>all</td></tr><tr><th>Total mutants</th><td>40</td></tr><tr><th>Killed</th><td>37</td></tr><tr><th>Survived</th><td>3</td></tr><tr><th>No coverage</th><td>0</td></tr><tr><th>Timeout</th><td>0</td></tr><tr><th>Other</th><td>0</td></tr><tr><th>Effective total</th><td>40</td></tr></table></section>
+<section id="labels"><h2>Survivors by label (M1)</h2><p>UNCOVERED=0, EXECUTED_NOT_DETECTED=3, UNKNOWN=0</p><ul class="legend"><li><code>UNCOVERED</code> = no test executed the mutated line.</li><li><code>EXECUTED_NOT_DETECTED</code> = the mutated line was executed but the mutant was not detected. This is an observation only: it does not by itself show that assertions are weak - the defect may not propagate to an observable output, or the mutant may be equivalent.</li><li><code>UNKNOWN</code> = could not be determined reliably.</li></ul></section>
+<section id="artifacts"><h2>Artifacts</h2><ul><li><code>config.json</code> (config)</li><li><code>generated_tests</code> (generated_tests)</li><li><code>hidden_tests</code> (hidden_tests)</li><li><code>mutation_summary.json</code> (mutation_summary)</li><li><code>prompts.json</code> (prompts)</li><li><code>report.json</code> (report_json)</li><li><code>report.md</code> (report_md)</li><li><code>tests_patch.diff</code> (tests_patch)</li><li><code>trace.jsonl</code> (trace)</li></ul></section>
+</body>
+</html>

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Launcher for testgen-agent. Resolves its own directory, puts ./src on
+# PYTHONPATH, picks a Python >= 3.11 interpreter and runs the package CLI.
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$DIR/src${PYTHONPATH:+:$PYTHONPATH}"
+
+_version_ok() {
+  "$1" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1
+}
+
+PY=""
+if [ -n "${TESTGEN_PYTHON:-}" ]; then
+  if ! command -v "$TESTGEN_PYTHON" >/dev/null 2>&1; then
+    echo "testgen-agent: TESTGEN_PYTHON='$TESTGEN_PYTHON' not found on PATH" >&2
+    exit 1
+  fi
+  if ! _version_ok "$TESTGEN_PYTHON"; then
+    echo "testgen-agent: TESTGEN_PYTHON='$TESTGEN_PYTHON' is older than Python 3.11" >&2
+    exit 1
+  fi
+  PY="$TESTGEN_PYTHON"
+else
+  for candidate in python3.13 python3.12 python3.11 python3; do
+    if command -v "$candidate" >/dev/null 2>&1 && _version_ok "$candidate"; then
+      PY="$candidate"
+      break
+    fi
+  done
+fi
+
+if [ -z "$PY" ]; then
+  echo "testgen-agent: Python >= 3.11 is required (looked for python3.13, python3.12, python3.11, python3)." >&2
+  echo "testgen-agent: install Python 3.11+ or set TESTGEN_PYTHON to a suitable interpreter." >&2
+  exit 1
+fi
+
+exec "$PY" -m testgen_agent "$@"

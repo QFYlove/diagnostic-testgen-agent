@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="com.example.toy.PriceCalculatorTest" time="0.050" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="applyDiscountTenPercent" classname="com.example.toy.PriceCalculatorTest" time="0.010"/>
+    <testcase name="formatCentsWholeAmount" classname="com.example.toy.PriceCalculatorTest" time="0.005"/>
+  </testsuite>
+  <testsuite name="com.example.toy.generated.PriceCalculatorBoundaryTest" time="0.200" tests="3" errors="0" skipped="0" failures="1">
+    <testcase name="boundaryOne" classname="com.example.toy.generated.PriceCalculatorBoundaryTest" time="0.010"/>
+    <testcase name="boundaryTwo" classname="com.example.toy.generated.PriceCalculatorBoundaryTest" time="0.010"/>
+    <testcase name="boundaryFails" classname="com.example.toy.generated.PriceCalculatorBoundaryTest" time="0.020">
+      <failure message="expected: &lt;300&gt; but was: &lt;500&gt;" type="org.opentest4j.AssertionFailedError">expected: &lt;300&gt; but was: &lt;500&gt;</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1.1//EN" "report.dtd">
+<report name="toy-java">
+  <sessioninfo id="toy-host-1" start="1798348800000" dump="1798348801234"/>
+  <package name="com/example/toy">
+    <class name="com/example/toy/PriceCalculator" sourcefilename="PriceCalculator.java">
+      <method name="applyDiscount" desc="(II)I" line="20">
+        <counter type="INSTRUCTION" missed="0" covered="9"/>
+        <counter type="BRANCH" missed="2" covered="0"/>
+        <counter type="LINE" missed="0" covered="3"/>
+      </method>
+      <method name="shippingFee" desc="(IZ)I" line="25">
+        <counter type="INSTRUCTION" missed="5" covered="5"/>
+        <counter type="BRANCH" missed="1" covered="1"/>
+        <counter type="LINE" missed="1" covered="1"/>
+      </method>
+      <counter type="INSTRUCTION" missed="5" covered="10"/>
+      <counter type="BRANCH" missed="3" covered="1"/>
+      <counter type="LINE" missed="2" covered="4"/>
+    </class>
+    <class name="com/example/toy/Other" sourcefilename="Other.java">
+      <method name="helper" desc="()I" line="12">
+        <counter type="INSTRUCTION" missed="0" covered="1"/>
+        <counter type="LINE" missed="0" covered="1"/>
+      </method>
+      <counter type="INSTRUCTION" missed="0" covered="1"/>
+      <counter type="LINE" missed="0" covered="1"/>
+    </class>
+    <sourcefile name="PriceCalculator.java">
+      <line nr="20" mi="0" ci="3" mb="0" cb="0"/>
+      <line nr="22" mi="0" ci="2" mb="2" cb="0"/>
+      <line nr="25" mi="3" ci="0" mb="0" cb="0"/>
+      <line nr="28" mi="0" ci="1" mb="1" cb="1"/>
+      <line nr="30" mi="0" ci="4" mb="0" cb="0"/>
+      <line nr="40" mi="2" ci="0" mb="0" cb="0"/>
+      <counter type="INSTRUCTION" missed="5" covered="10"/>
+      <counter type="BRANCH" missed="3" covered="1"/>
+      <counter type="LINE" missed="2" covered="4"/>
+    </sourcefile>
+    <sourcefile name="Other.java">
+      <line nr="12" mi="0" ci="1" mb="0" cb="0"/>
+      <counter type="INSTRUCTION" missed="0" covered="1"/>
+      <counter type="LINE" missed="0" covered="1"/>
+    </sourcefile>
+    <counter type="INSTRUCTION" missed="5" covered="11"/>
+    <counter type="BRANCH" missed="3" covered="1"/>
+    <counter type="LINE" missed="2" covered="5"/>
+  </package>
+  <package name="com/example/other">
+    <class name="com/example/other/PriceCalculator" sourcefilename="PriceCalculator.java">
+      <method name="other" desc="()I" line="10">
+        <counter type="INSTRUCTION" missed="0" covered="5"/>
+        <counter type="LINE" missed="0" covered="1"/>
+      </method>
+      <counter type="INSTRUCTION" missed="0" covered="5"/>
+      <counter type="LINE" missed="0" covered="1"/>
+    </class>
+    <sourcefile name="PriceCalculator.java">
+      <line nr="10" mi="0" ci="5" mb="0" cb="0"/>
+      <counter type="INSTRUCTION" missed="0" covered="5"/>
+      <counter type="LINE" missed="0" covered="1"/>
+    </sourcefile>
+    <counter type="INSTRUCTION" missed="0" covered="5"/>
+    <counter type="LINE" missed="0" covered="1"/>
+  </package>
+  <counter type="INSTRUCTION" missed="5" covered="16"/>
+  <counter type="BRANCH" missed="3" covered="1"/>
+  <counter type="LINE" missed="2" covered="6"/>
+</report>
